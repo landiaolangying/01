@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书馆管理系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- 登录页面 -->
+    <div id="login-page" style="display: block;">
+        <h2>登录</h2>
+        <label for="username">管理名：</label>
+        <input type="text" id="username" placeholder="请输入管理名"><br>
+        <label for="password">密码：</label>
+        <input type="password" id="password" placeholder="请输入密码"><br>
+        <button onclick="login()">登录</button>
+        <button onclick="showForgetPassword()">忘记密码</button>
+    </div>
+
+    <!-- 忘记密码页面 -->
+    <div id="forget-password-page" style="display: none;">
+        <h2>忘记密码</h2>
+        <p>YYHF的身份证号码是什么？</p>
+        <input type="text" id="security-answer" placeholder="请输入答案"><br>
+        <button onclick="checkAnswer()">提交答案</button>
+    </div>
+
+    <!-- 图书馆管理系统主页面 -->
+    <div id="library-system" style="display: none;">
+        <h2>图书馆管理系统</h2>
+
+        <!-- 添加图书部分 -->
+        <h3>添加图书</h3>
+        <label for="book-id">图书 ID：</label>
+        <input type="number" id="book-id" placeholder="请输入图书ID"><br>
+        <label for="book-title">图书名称：</label>
+        <input type="text" id="book-title" placeholder="请输入图书名称"><br>
+        <label for="book-author">图书作者：</label>
+        <input type="text" id="book-author" placeholder="请输入图书作者"><br>
+        <button onclick="addBook()">添加图书</button>
+
+        <!-- 查询图书部分 -->
+        <h3>查询图书</h3>
+        <label for="search-title">查询图书名称：</label>
+        <input type="text" id="search-title" placeholder="请输入要查询的图书名称"><br>
+        <button onclick="searchBook()">查询图书</button>
+
+        <!-- 删除图书部分 -->
+        <h3>删除图书</h3>
+        <label for="delete-title">删除图书名称：</label>
+        <input type="text" id="delete-title" placeholder="请输入要删除的图书名称"><br>
+        <button onclick="deleteBook()">删除图书</button>
+
+        <!-- 借阅图书部分 -->
+        <h3>借阅图书</h3>
+        <label for="borrow-id">借阅图书 ID：</label>
+        <input type="number" id="borrow-id" placeholder="请输入借阅图书ID"><br>
+        <button onclick="borrowBook()">借阅图书</button>
+
+        <!-- 查询借阅状态部分 -->
+        <h3>查询借阅状态</h3>
+        <label for="check-id">查询借阅状态图书 ID：</label>
+        <input type="number" id="check-id" placeholder="请输入查询借阅状态图书ID"><br>
+        <button onclick="checkBorrowStatus()">查询借阅状态</button>
+
+        <!-- 归还图书部分 -->
+        <h3>归还图书</h3>
+        <label for="return-id">归还图书 ID：</label>
+        <input type="number" id="return-id" placeholder="请输入归还图书ID"><br>
+        <button onclick="returnBook()">归还图书</button>
+
+        <!-- 显示所有图书按钮 -->
+        <button onclick="showAllBooks()">显示所有图书</button>
+
+        <!-- 退出登录按钮 -->
+        <button onclick="logout()">退出登录</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
